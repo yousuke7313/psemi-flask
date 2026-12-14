@@ -32,5 +32,16 @@ def delete(id):
     db.session.commit()
     return redirect("/")
 
+@app.route("/update/<int:id>", methods=["GET", "POST"])
+def update(id):
+    update_task = Todo.query.get(id)
+    if request.method == "POST":
+        update_task.title = request.form.get("title")
+        update_task.details = request.form.get("details")
+        db.session.commit()
+        return redirect("/")
+    tasks = Todo.query.all()
+    return render_template("index.html", tasks=tasks, update_id=id)
+
 if __name__ == "__main__":
     app.run(debug=True)
